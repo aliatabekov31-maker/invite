@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тебе приглашение ❤️</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тебе приглашение ❤️">
+<meta property="og:description" content="Открой и ответь мне">
+<meta property="og:image" content="https://aliatabekov31.github.io/makerinvite/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg1:#ffd1dc;--bg2:#ffe8d6;--card:#fff;--text:#3a1f27;--accent:#ff2e63;--soft:#fff0f3;--line:#e8d3d8;--ghost:#e6e0e2;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#7a1030;--bg2:#b4475e;--card:#2a1820;--text:#fbe9ee;--accent:#ff4d7d;--soft:#3a2029;--line:#55303b;--ghost:#4a3a40;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg1:#7a1030;--bg2:#b4475e;--card:#2a1820;--text:#fbe9ee;--accent:#ff4d7d;--soft:#3a2029;--line:#55303b;--ghost:#4a3a40;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cpath transform='translate(14 18) scale(1.3)' fill='white' fill-opacity='.6' d='M12 21s-7-4.6-9.3-9C1 8.5 3 5 6.3 5c2 0 3.5 1.2 5.7 3.5C14.2 6.2 15.7 5 17.7 5 21 5 23 8.5 21.3 12 19 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(86 84) scale(.9)' fill='white' fill-opacity='.5' d='M12 21s-7-4.6-9.3-9C1 8.5 3 5 6.3 5c2 0 3.5 1.2 5.7 3.5C14.2 6.2 15.7 5 17.7 5 21 5 23 8.5 21.3 12 19 16.4 12 21 12 21z'/%3E%3Cpath transform='translate(96 14)' fill='white' fill-opacity='.7' d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z'/%3E%3Cpath transform='translate(22 88)' fill='white' fill-opacity='.55' d='M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z'/%3E%3C/svg%3E"),radial-gradient(circle at 15% 10%,rgba(255,255,255,.7),transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);display:flex;justify-content:center;align-items:center;overflow-x:hidden}
+.card{background:var(--card);padding:28px 22px;border-radius:28px;border:3px solid #ffc2d1;width:92%;max-width:420px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.25);animation:fade .6s ease;margin:16px 0}
+h1,h2{color:var(--accent);margin:0 0 10px}
+p{font-size:18px;line-height:1.5;margin:8px 0}
+input{width:100%;box-sizing:border-box;padding:12px;margin:7px 0;border-radius:12px;border:1px solid var(--line);font-size:16px;background:var(--card);color:var(--text);font-family:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{padding:13px 22px;border:none;border-radius:26px;cursor:pointer;margin-top:10px;font-size:16px;font-family:inherit}
+#yes,.go{background:var(--accent);color:#fff}
+#no{background:var(--ghost);color:var(--text)}
+.wa{background:#25d366;color:#fff;width:100%}
+.tg{background:#2aabee;color:#fff;width:100%}
+.hint{font-size:14px;opacity:.75}
+.err{color:var(--accent);font-size:14px;min-height:18px;margin:4px 0 0}
+.sum{background:var(--soft);border-radius:12px;padding:10px 14px;text-align:left;margin-top:12px}
+.sum p{font-size:16px;margin:4px 0}
+.heart{position:fixed;top:-30px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh);opacity:0}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>❤️ Привет ❤️</h1>
+  <p>Ты пойдёшь со мной на свидание? 🌹</p>
+  <button id="yes">Да ❤️</button>
+  <button id="no">Нет 🙈</button>
+</div>
+
+<script>
+var PHONE="996774951405";
+var no=document.getElementById("no");
+var card=document.getElementById("card");
+var msg="";
+
+function runAway(e){
+  e.preventDefault();
+  no.style.position="fixed";
+  no.style.left=(Math.random()*70+5)+"vw";
+  no.style.top=(Math.random()*75+5)+"vh";
+}
+no.addEventListener("mouseover",runAway);
+no.addEventListener("touchstart",runAway,{passive:false});
+no.addEventListener("click",runAway);
+
+document.getElementById("yes").onclick=function(){
+  card.innerHTML=
+    '<h2>🥰 Отлично!</h2><p>Расскажи, как нам встретиться ❤️</p>'+
+    '<input type="date" id="date" aria-label="Дата">'+
+    '<input type="time" id="time" aria-label="Время">'+
+    '<input type="text" id="place" placeholder="Где встречаемся?">'+
+    '<input type="text" id="food" placeholder="Что любишь есть?">'+
+    '<p class="err" id="err"></p>'+
+    '<button class="go" id="next" style="width:100%">Готово ❤️</button>';
+  document.getElementById("next").onclick=next;
+  hearts(40);
+};
+
+function val(id){return document.getElementById(id).value.trim()}
+
+function next(){
+  var d=val("date"),t=val("time"),p=val("place"),f=val("food");
+  if(!d||!t||!p){document.getElementById("err").textContent="Заполни дату, время и место.";return}
+  msg="Я согласна на свидание! ❤️\n📅 Дата: "+d+"\n⏰ Время: "+t+"\n📍 Место: "+p+"\n🍕 Люблю есть: "+(f||"сюрприз");
+  card.innerHTML='<h2>💖 Почти готово</h2><p>Нажми, чтобы отправить мне ответ:</p>'+
+    '<div class="sum" id="sum"></div>'+
+    '<button class="wa" id="wa">Отправить в WhatsApp</button>'+
+    '<button class="tg" id="tg">Отправить в Telegram</button>'+
+    '<p class="hint" id="hint"></p>';
+  var s=document.getElementById("sum");
+  msg.split("\n").forEach(function(line){var el=document.createElement("p");el.textContent=line;s.appendChild(el)});
+  document.getElementById("wa").onclick=function(){
+    window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg),"_blank");
+    hearts(60);
+  };
+  document.getElementById("tg").onclick=function(){
+    var hint=document.getElementById("hint");
+    try{navigator.clipboard.writeText(msg);hint.textContent="Ответ скопирован. Вставь его в чат и отправь."}catch(e){hint.textContent="Скопируй ответ выше и вставь в чат."}
+    window.open("https://t.me/+"+PHONE,"_blank");
+    hearts(60);
+  };
+}
+
+function hearts(n){
+  for(var i=0;i<n;i++){
+    (function(i){setTimeout(function(){
+      var h=document.createElement("div");
+      h.className="heart";h.textContent="❤️";
+      h.style.left=Math.random()*100+"vw";
+      h.style.fontSize=(18+Math.random()*22)+"px";
+      h.style.animationDuration=(3+Math.random()*3)+"s";
+      document.body.appendChild(h);
+      setTimeout(function(){h.remove()},6500);
+    },i*90)})(i);
+  }
+}
+</script>
+</body>
+</html>
